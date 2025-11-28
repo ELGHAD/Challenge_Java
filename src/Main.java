@@ -1,25 +1,22 @@
 public class Main {
 
-    public static int countVowels(String s) {
-        int count = 0;
-        String vowels = "aeiouAEIOU";
+    public static int findMax(int[] arr) {
 
-        // parcourir chaque caractère de la string
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
+        int max = 0; // plus petite valeur possible
 
-            // vérifier si le caractère est une voyelle
-            if (vowels.indexOf(c) != -1) {
-                count++;
+        // parcourir le tableau
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i]; // mettre à jour si plus grand
             }
         }
 
-        return count;
+        return max;
     }
 
     public static void main(String[] args) {
-        String text = "hello world";
-        int result = countVowels(text);
-        System.out.println(result); // 3
+        int[] numbers = {2, 7, 1, 9, 3};
+        int result = findMax(numbers);
+        System.out.println(result); // 9
     }
 }
