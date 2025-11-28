@@ -1,22 +1,25 @@
+import java.util.HashMap;
+import java.util.Map;
+
 public class Main {
 
-    public static boolean isPalindrome(String s) {
-        int left = 0;                 // début de la string
-        int right = s.length() - 1;   // fin de la string
+    public static Map<Integer, Integer> countFrequency(int[] arr) {
+        Map<Integer, Integer> freq = new HashMap<>();
 
-        while (left < right) {
-            if (s.charAt(left) != s.charAt(right)) {
-                return false;         // si 2 chars sont différents → pas palindrome
-            }
-            left++;
-            right--;
+        for (int num : arr) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
         }
 
-        return true;                  // si tout correspond → palindrome
+        return freq;
     }
 
     public static void main(String[] args) {
-        System.out.println(isPalindrome("radar")); // true
-        System.out.println(isPalindrome("hello")); // false
+        int[] arr = {1, 2, 2, 3, 1, 2};
+
+        Map<Integer, Integer> result = countFrequency(arr);
+
+        for (Map.Entry<Integer, Integer> entry : result.entrySet()) {
+            System.out.println(entry.getKey() + " apparaît " + entry.getValue() + " fois");
+        }
     }
 }
