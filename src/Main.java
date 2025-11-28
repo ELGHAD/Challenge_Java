@@ -1,20 +1,25 @@
 public class Main {
 
-    // Fonction qui calcule la somme du tableau
-    public static int sumArray(int[] arr) {
-        int sum = 0; // initialiser la somme à 0
+    public static int countVowels(String s) {
+        int count = 0;
+        String vowels = "aeiouAEIOU";
 
-        // parcourir tous les éléments du tableau
-        for (int i = 0; i < arr.length; i++) {
-            sum += arr[i]; // ajouter chaque élément à la somme
+        // parcourir chaque caractère de la string
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+
+            // vérifier si le caractère est une voyelle
+            if (vowels.indexOf(c) != -1) {
+                count++;
+            }
         }
 
-        return sum; // retourner le résultat
+        return count;
     }
 
     public static void main(String[] args) {
-        int[] numbers = {1, 2, 3, 4};
-        int result = sumArray(numbers);
-        System.out.println(result); // affichera 10
+        String text = "hello world";
+        int result = countVowels(text);
+        System.out.println(result); // 3
     }
 }
